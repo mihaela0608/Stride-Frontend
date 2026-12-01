@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — STRIDE</title><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/stride.css"></head>
+<body>
+<aside class="side">
+<a class="brand" href="index.html">STRIDE</a>
+<div><h2>Започни <em>от тук.</em></h2><p>Профилът отнема минута. После отговаряш на няколко въпроса за бягането си и получаваш първия си план.</p></div>
+<div class="facts"><span><b>Реална</b> оценка на целта ти</span><span><b>RPE</b> авто-облекчаване</span></div>
+</aside>
+<main class="panel">
+<h1>Създай профил</h1><p class="sub">Име, имейл и парола. Нищо повече.</p>
+<form id="f">
+<div class="row">
+<div><label for="firstName">Име</label><input id="firstName" autocomplete="given-name" required minlength="2" maxlength="30"></div>
+<div><label for="lastName">Фамилия</label><input id="lastName" autocomplete="family-name" required minlength="2" maxlength="30"></div>
+</div>
+<label for="email">Имейл</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Парола (5–25 символа)</label><input id="password" type="password" autocomplete="new-password" required minlength="5" maxlength="25">
+<div class="row">
+<div><label for="dateOfBirth">Дата на раждане</label><input id="dateOfBirth" type="date" required></div>
+<div><label for="gender">Пол</label><select id="gender" required><option value="">Избери</option><option value="FEMALE">Жена</option><option value="MALE">Мъж</option></select></div>
+</div>
+<button class="go" type="submit">Създай профил</button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+<p class="alt">Вече имаш профил? <a href="login.html">Влез</a></p>
+</main>
+<script src="/js/stride.js"></script>
+<script src="/js/register.js"></script>
+</body></html>

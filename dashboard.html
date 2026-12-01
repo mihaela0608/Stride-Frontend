@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Табло — STRIDE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/dashboard.css"></head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">STRIDE</a>
+  <div class="who"><span id="who"></span><button class="ghost light" id="logoutBtn" type="button">Изход</button></div>
+</header>
+<main>
+  <section class="hero" id="hero" aria-live="polite"><div class="hero-in"><p class="lead">Зареждам…</p></div></section>
+  <div class="wrap">
+    <div class="cols">
+      <article class="card" id="weekCard"></article>
+      <article class="card" id="nextCard"></article>
+    </div>
+    <article class="card" id="planCard"></article>
+    <article class="card" id="runsCard"></article>
+  </div>
+</main>
+
+<dialog id="runDlg"><form id="runForm">
+  <h2>Добави бягане</h2>
+  <input type="hidden" id="r_workout">
+  <p class="mut" id="r_link" hidden>Бягането ще се свърже с тренировката от плана.</p>
+  <div class="g2">
+    <label>Дата<input type="date" id="r_date" required></label>
+    <label>Тип<select id="r_type">
+      <option value="EASY">Лек бяг</option><option value="LONG_RUN">Дълго бягане</option><option value="TEMPO">Темпо</option>
+      <option value="INTERVAL">Интервали</option><option value="RECOVERY">Възстановяване</option><option value="RACE">Състезание</option></select></label>
+  </div>
+  <div class="g2">
+    <label>Дистанция (км)<input type="number" id="r_dist" min="0.1" step="0.01" required></label>
+    <label>Време<span class="hms"><input type="number" id="r_h" min="0" placeholder="ч"><input type="number" id="r_m" min="0" max="59" placeholder="мин"><input type="number" id="r_s" min="0" max="59" placeholder="сек"></span></label>
+  </div>
+  <label>Усилие: <output id="r_eff_o">5</output> от 10<input type="range" id="r_eff" min="1" max="10" value="5"></label>
+  <div class="g2">
+    <label>Среден пулс<input type="number" id="r_hr" min="30" max="230" placeholder="по желание"></label>
+    <label>Изкачване (м)<input type="number" id="r_el" min="0" placeholder="по желание"></label>
+  </div>
+  <label>Бележки<textarea id="r_notes" maxlength="500" rows="2" placeholder="Как се почувства?"></textarea></label>
+  <div class="msg" id="r_msg" role="alert"></div>
+  <div class="acts"><button type="button" class="ghost" data-close>Отказ</button><button class="btn" type="submit">Запази</button></div>
+</form></dialog>
+
+<dialog id="goalDlg"><form id="goalForm">
+  <h2 id="g_title">Нова цел</h2>
+  <p class="mut" id="g_note" hidden>Текущата цел ще бъде заменена, а планът ще се построи наново.</p>
+  <label>Дистанция (км)<input type="number" id="g_dist" min="0.1" step="0.1" placeholder="напр. 21.1" required></label>
+  <label>Целево време<span class="hms"><input type="number" id="g_h" min="0" placeholder="ч"><input type="number" id="g_m" min="0" max="59" placeholder="мин"><input type="number" id="g_s" min="0" max="59" placeholder="сек"></span></label>
+  <div class="g2">
+    <label>Крайна дата (по желание)<input type="date" id="g_date"></label>
+    <label>Състезание (по желание)<input id="g_event" maxlength="80" placeholder="напр. Софийски полумаратон"></label>
+  </div>
+  <div class="msg" id="g_msg" role="alert"></div>
+  <div class="acts"><button type="button" class="ghost" data-close>Отказ</button><button class="btn" type="submit">Запази целта</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="/js/stride.js"></script>
+<script src="/js/dashboard.js"></script>
+</body></html>

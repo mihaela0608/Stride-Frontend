@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профил на бегача — STRIDE</title><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/stride.css"></head>
+<body>
+<aside class="side">
+<a class="brand" href="index.html">STRIDE</a>
+<div><h2>Кажи ни <em>как бягаш.</em></h2><p>Планът се строи от тези числа. Бъди честна, не оптимистична. Така целта ти остава реална.</p></div>
+<div class="facts"><span><b>Темпо</b> във формат ММ:СС</span><span><b>Дни</b> по твой избор</span></div>
+</aside>
+<main class="panel">
+<h1>Профил на бегача</h1><p class="sub">Една стъпка до първия ти план.</p>
+<form id="f">
+<label for="experienceLevel">Ниво</label>
+<select id="experienceLevel" required><option value="">Избери</option>
+<option value="BEGINNER">Начинаещ</option><option value="INTERMEDIATE">Напреднал любител</option><option value="ADVANCED">Опитен</option></select>
+<div class="row">
+<div><label for="averageWeeklyDistance">Км на седмица</label><input id="averageWeeklyDistance" type="number" min="0.1" step="0.1" required></div>
+<div><label for="longestRecentRun">Най-дълго бягане (км)</label><input id="longestRecentRun" type="number" min="0.1" step="0.1" required></div>
+</div>
+<label for="averagePace">Средно темпо (ММ:СС на км)</label><input id="averagePace" placeholder="05:30" pattern="[0-5]?[0-9]:[0-5][0-9]" required>
+<label id="dl">В кои дни можеш да бягаш?</label>
+<div class="days" role="group" aria-labelledby="dl">
+<label><input type="checkbox" name="d" value="MONDAY">Пн</label><label><input type="checkbox" name="d" value="TUESDAY">Вт</label>
+<label><input type="checkbox" name="d" value="WEDNESDAY">Ср</label><label><input type="checkbox" name="d" value="THURSDAY">Чт</label>
+<label><input type="checkbox" name="d" value="FRIDAY">Пт</label><label><input type="checkbox" name="d" value="SATURDAY">Сб</label>
+<label><input type="checkbox" name="d" value="SUNDAY">Нд</label></div>
+<p class="hint" id="cnt">Бягания на седмица: 0</p>
+<button class="go" type="submit">Създай плана ми</button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+</main>
+<script src="/js/stride.js"></script>
+<script src="/js/profile.js"></script>
+</body></html>

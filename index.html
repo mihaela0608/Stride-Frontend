@@ -1,13 +1,126 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>stride-frontend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIDE — Outrun Who You Were Yesterday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+
+<header>
+  <div class="scroll-track-bar" id="scrollProgress"></div>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-mark"></span>STRIDE</a>
+    <nav class="nav-menu">
+      <a href="#method" class="link">The System</a>
+      <a href="#lab" class="link">Split Lab</a>
+      <a href="login.html" class="link" data-state="guest">Sign In</a>
+      <a href="#" class="link" data-state="noprofile ready" id="logoutLink">Sign Out</a>
+      <a href="register.html" class="btn-track cta">Step Into Lane 01 →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="lane-tag"><span>LANE 01</span>ZERO HAND-HOLDING</div>
+    <div>
+      <h1 class="hero-title" id="kineticHeadline">THE PAVEMENT <span class="accent">DOESN'T CARE</span><span class="stroke">HOW YOU FEEL.</span></h1>
+      <p class="hero-desc">Static PDF training plans are built for robots that never miss sleep, never feel heavy legs, and never break. <strong>STRIDE</strong> reads your physiological load, calls out unrealistic goals before they injure you, and recalibrates your next 14 days after every single run.</p>
+      <div class="hero-cta-row">
+        <a href="register.html" class="btn-track btn-track-lg cta">Build Your Block →</a>
+        <a href="#lab" class="btn-secondary-cut">Test Your Splits</a>
+      </div>
+    </div>
+    <div class="telemetry-strip">
+      <span><b>RIEGEL</b> RACE MODELING</span><span>•</span>
+      <span><b>14-DAY</b> ROLLING ADAPTATION</span><span>•</span>
+      <span><b>RPE</b> FATIGUE AUTO-DELOAD</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo"></div>
+    <div class="gun-trigger-box">
+      <div class="gun-header"><span>05:15 AM // COLD ASPHALT</span><span>GUN READY</span></div>
+      <div class="gun-quote" id="dynamicQuote">“YOUR LUNGS WILL BURN AT KILOMETER FOUR. <span>THAT IS WHERE</span> THE REAL WORK BEGINS.”</div>
+      <button type="button" class="pulse-btn" id="cycleBtn">⚡ Cycle Raw Truth</button>
+    </div>
+  </div>
+</section>
+
+<section class="paper-section" id="method">
+  <div class="container">
+    <div class="editorial-top">
+      <div>
+        <div class="editorial-kicker">// WHY COOKIE-CUTTER PLANS FAIL</div>
+        <h2>A SCHEDULE WON'T CARRY YOU ACROSS THE LINE. ADAPTATION WILL.</h2>
+      </div>
+      <div><p>Anyone can download a 16-week marathon spreadsheet. Almost nobody survives week nine without burning out or pulling a hamstring. <strong>STRIDE treats your training like a living organism</strong>—expanding volume when you're sharp, and pulling the handbrake when your central nervous system is redlining.</p></div>
+    </div>
+    <div class="contrast-cards">
+      <div class="c-card"><div class="c-num">01</div><h3>Brutal Goal Auditing</h3><p>Before generating a single kilometer, STRIDE audits your current pace against your target date. If you are chasing a reckless jump, we tell you upfront and calculate the real timeline.</p></div>
+      <div class="c-card"><div class="c-num">02</div><h3>14-Day Living Horizon</h3><p>We never lock you into rigid months. STRIDE generates a rolling two-week window. Log an RPE of 8.5+ and next week's volume automatically drops by 15% so you absorb the work.</p></div>
+      <div class="c-card"><div class="c-num">03</div><h3>Purpose-Built Sessions</h3><p>Every mile has a physiological job: 800m VO2max track repeats, lactate-threshold tempo blocks, aerobic base mileage, and disciplined race-week tapers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="arena-section" id="lab">
+  <div class="container arena-grid">
+    <div class="arena-info">
+      <div class="lane-tag"><span>SPLIT LAB</span>STOPWATCH REALITY CHECK</div>
+      <h2>WHAT DOES YOUR <span>ENGINE ACTUALLY</span> HOLD?</h2>
+      <p>Dial in your current cruising pace and longest recent effort. See the exact finish time your physiology supports right now—then let STRIDE engineer the block to beat it.</p>
+      <div style="border-left:2px solid var(--track);padding-left:20px;font-size:15px;line-height:1.6" id="verdictText">Solid aerobic baseline. Injecting structured 800m intervals and threshold tempo runs will shave minutes off this mark.</div>
+    </div>
+    <div class="live-telemetry-panel">
+      <div class="slider-row">
+        <div class="slider-meta"><label for="paceInput">Current Average Pace</label><strong id="paceVal">5:25 /km</strong></div>
+        <input type="range" id="paceInput" min="210" max="480" step="5" value="325">
+      </div>
+      <div class="slider-row">
+        <div class="slider-meta"><label for="distInput">Longest Recent Run</label><strong id="distVal">10.0 km</strong></div>
+        <input type="range" id="distInput" min="3" max="32" step="1" value="10">
+      </div>
+      <div class="slider-meta" style="margin-bottom:10px"><span>Select Target Race Distance</span></div>
+      <div class="distance-tabs">
+        <button type="button" class="d-tab" data-km="5">5 KM</button>
+        <button type="button" class="d-tab active" data-km="10">10 KM</button>
+        <button type="button" class="d-tab" data-km="21.1">21.1 KM</button>
+        <button type="button" class="d-tab" data-km="42.2">42.2 KM</button>
+      </div>
+      <div class="stopwatch-display">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted-light);letter-spacing:1px">PROJECTED FINISH CLOCK</div>
+          <div class="sw-time" id="swResult">00:54:10</div>
+          <div class="sw-sub" id="swPaceSub">REQUIRED RACE SPLIT: 5:25 /KM</div>
+        </div>
+        <a href="register.html" class="btn-track cta" id="lockBtn">Lock This Target →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finish-banner">
+  <div class="container">
+    <h2>LACES DON'T TIE THEMSELVES.</h2>
+    <p>60 seconds to calibrate your runner profile. Your first adaptive 14-day block starts tomorrow morning.</p>
+    <a href="register.html" class="btn-dark-cut cta">Create Profile & Start →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-row">
+    <div class="brand" style="font-size:24px"><span class="brand-mark" style="height:18px;width:10px"></span>STRIDE</div>
+    <div>© 2026 STRIDE. Every kilometer is earned.</div>
+  </div>
+</footer>
+
+<script src="/js/stride.js"></script>
+<script src="/js/landing.js"></script>
+</body>
 </html>
